@@ -5,13 +5,13 @@ import {site,links} from '../data/site';
 const {title='Nexa Linux',description='An open Linux ecosystem for software management, distribution and community development.',canonical} = Astro.props;
 const url = canonical ?? `${site.domain}${Astro.url.pathname}`;
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#080710"/><title>{title} — Nexa Linux</title><meta name="description" content={description}/><link rel="canonical" href={url}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Nexa Linux"/><meta property="og:title" content={`${title} — Nexa Linux`}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content="https://nexa-linux.us.ci/images/nexa-linux-logo-a6eacd02.png"/><meta property="og:image:alt" content="Nexa Linux logo — Build, Manage, Evolve"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://nexa-linux.us.ci/images/nexa-linux-logo-a6eacd02.png"/><link rel="icon" href="/favicon-bd386fdc.png" type="image/png"/><link rel="sitemap" href="/sitemap-index.xml"/><ClientRouter /></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar" transition:name="nexa-site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Nexa Linux home"><img class="brand-mark" src="/images/nexa-mark-4323731b.png" alt="" width="34" height="34"/>Nexa Linux</a><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="/">Home</a>{links.map(([label,path])=><a href={`/${path}/`}>{label}</a>)}</nav><div class="nav-actions"><button class="button search-trigger" data-search-open aria-label="Search the site">Search <kbd>⌘K</kbd></button><a class="button primary" href="/downloads/">Explore</a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation" data-menu>☰</button></div></div></header><main id="main"><slot/></main><footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><img class="brand-mark" src="/images/nexa-mark-4323731b.png" alt="" width="34" height="34"/>Nexa Linux</a><p>An open Linux ecosystem for software management, distribution and community development.</p><div class="kicker">{site.tagline}</div></div><div class="footer-links">{links.map(([label,path])=><a href={`/${path}/`}>{label}</a>)}<a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div class="copyright"><span>© {new Date().getFullYear()} Nexa Linux · Open development, honest status.</span><a href="/security/">Security</a></div></div></footer><div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search Nexa Linux" data-dialog><div class="search-box"><input type="search" placeholder="Search pages…" aria-label="Search pages" data-search/><div class="search-results" data-results></div><small style="color:var(--muted)">Press Escape to close</small></div></div><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#080710"/><title>{title} — Nexa Linux</title><meta name="description" content={description}/><link rel="canonical" href={url}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Nexa Linux"/><meta property="og:title" content={`${title} — Nexa Linux`}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content="https://nexa-linux.us.ci/images/nexa-linux-logo-a6eacd02.png"/><meta property="og:image:alt" content="Nexa Linux logo — Build, Manage, Evolve"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://nexa-linux.us.ci/images/nexa-linux-logo-a6eacd02.png"/><link rel="icon" href="/favicon-bd386fdc.png" type="image/png"/><link rel="sitemap" href="/sitemap-index.xml"/><ClientRouter /></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar" transition:name="nexa-site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Nexa Linux home"><img class="brand-mark" src="/images/nexa-mark-4323731b.png" alt="" width="34" height="34"/>Nexa Linux</a><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="/">Home</a>{links.map(([label,path])=><a href={`/${path}/`}>{label}</a>)}</nav><div class="nav-actions"><button class="button search-trigger" data-search-open aria-label="Search the site">Search <kbd>⌘K</kbd></button><a class="button primary" href="/downloads/">Explore</a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation" data-menu>☰</button></div></div></header><div class="scroll-progress" aria-hidden="true"><span data-progress></span></div><main id="main"><slot/></main><footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><img class="brand-mark" src="/images/nexa-mark-4323731b.png" alt="" width="34" height="34"/>Nexa Linux</a><p>An open Linux ecosystem for software management, distribution and community development.</p><div class="kicker">{site.tagline}</div></div><div class="footer-links">{links.map(([label,path])=><a href={`/${path}/`}>{label}</a>)}<a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div class="copyright"><span>© {new Date().getFullYear()} Nexa Linux · Open development, honest status.</span><a href="/security/">Security</a></div></div></footer><div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search Nexa Linux" data-dialog><div class="search-box"><input type="search" placeholder="Search pages…" aria-label="Search pages" data-search/><div class="search-results" data-results></div><small style="color:var(--muted)">Press Escape to close</small></div></div><div class="motion-toast" role="status" aria-live="polite" data-toast></div><script>
 // @ts-nocheck
 // The ClientRouter swaps page content without a full reload, so bind interactions
 // once at document level and initialize page-specific effects after each swap.
 const menuFor = (button) => button?.closest('.nav')?.querySelector('#main-nav');
 function setupReveal() {
-  const selector = '.hero .kicker, .hero h1, .hero > .wrap > p, .hero-actions, .hero-meta, .section-head, .tile, .status, .news-empty, .cta, .page-hero .wrap, .content-section, .arch div, .brand-art';
+  const selector = '.hero .kicker, .hero h1, .hero > .wrap > p, .hero-actions, .hero-meta, .section-head, .tile, .status, .news-empty, .cta, .page-hero .wrap, .content-section, .arch div, .flow-node, .content-section li, .brand-art';
   revealObserver?.disconnect();
   const targets = document.querySelectorAll(selector);
   if (!('IntersectionObserver' in window)) {
@@ -33,6 +33,7 @@ function setupReveal() {
   });
 }
 let revealObserver;
+let terminalTimer;
 function openSearch() {
   const dialog = document.querySelector('[data-dialog]');
   dialog?.classList.add('open');
@@ -47,6 +48,34 @@ function updateSearch(input) {
   results.innerHTML = !query ? '<span style="color:var(--muted)">Type to search pages</span>' : matches.map((page) => `<a href="${page.url}">${page.title}</a>`).join('') || '<span style="color:var(--muted)">No matching pages</span>';
 }
 
+const terminalExamples = {
+  search: { command: 'nexa search firefox --all-sources', output: 'Illustrative output — Demo only\nNo live package lookup is performed.\n\nThis interface is a design concept.' },
+  repo: { command: 'nexa repo list', output: 'Illustrative output — Demo only\nNo repository data is loaded.\n\nOfficial catalog  ·  planned\nCommunity sources · planned' },
+  updates: { command: 'nexa check-updates', output: 'Illustrative output — Demo only\nNo system is inspected and no updates are checked.\n\nUpdate workflow · planned' }
+};
+let toastTimer;
+function showToast(message) {
+  const toast = document.querySelector('[data-toast]');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 1800);
+}
+function updateProgress() {
+  const progress = document.querySelector('[data-progress]');
+  if (!progress) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+}
+let progressFrame = 0;
+window.addEventListener('scroll', () => {
+  if (progressFrame) return;
+  progressFrame = requestAnimationFrame(() => { updateProgress(); progressFrame = 0; });
+}, { passive: true });
+document.addEventListener('astro:page-load', updateProgress);
+window.addEventListener('resize', updateProgress, { passive: true });
+
 document.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target : null;
   const menuButton = target?.closest('[data-menu]');
@@ -58,6 +87,65 @@ document.addEventListener('click', (event) => {
   }
   if (target?.closest('[data-search-open]')) openSearch();
   if (target?.matches('[data-dialog]')) target.classList.remove('open');
+  const internalLink = target?.closest('a[href^="/"]');
+  if (internalLink) {
+    const nav = document.querySelector('#main-nav');
+    nav?.classList.remove('open');
+    const menu = document.querySelector('[data-menu]');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Open navigation');
+  }
+  const filterButton = target?.closest('[data-editorial-filter]');
+  if (filterButton) {
+    const category = filterButton.dataset.editorialFilter;
+    document.querySelectorAll('[data-editorial-filter]').forEach((button) => {
+      const selected = button === filterButton;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    const cards = Array.from(document.querySelectorAll('.editorial-card'));
+    cards.forEach((card, index) => {
+      const visible = category === 'all' || card.dataset.category === category;
+      card.hidden = !visible;
+      card.classList.remove('filter-enter');
+      if (visible) {
+        card.style.setProperty('--filter-index', String(index));
+        requestAnimationFrame(() => card.classList.add('filter-enter'));
+      }
+    });
+  }
+  const exampleButton = target?.closest('[data-terminal-example]');
+  if (exampleButton) {
+    const example = terminalExamples[exampleButton.dataset.terminalExample];
+    if (example) {
+      document.querySelectorAll('[data-terminal-example]').forEach((button) => button.classList.toggle('active', button === exampleButton));
+      const command = document.querySelector('[data-terminal-command]');
+      const output = document.querySelector('[data-terminal-output]');
+      const copy = document.querySelector('[data-copy]');
+      if (command) command.textContent = example.command;
+      if (output) {
+        clearInterval(terminalTimer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) output.textContent = example.output;
+        else {
+          output.textContent = '';
+          let position = 0;
+          const characters = Array.from(example.output);
+          terminalTimer = setInterval(() => {
+            output.textContent += characters[position++];
+            if (position >= characters.length) clearInterval(terminalTimer);
+          }, 13);
+        }
+      }
+      if (copy) copy.dataset.copy = example.command;
+    }
+  }
+  const copyButton = target?.closest('[data-copy]');
+  if (copyButton) {
+    const value = copyButton.dataset.copy;
+    if (value && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(value).then(() => showToast('Command copied')).catch(() => showToast('Copy is unavailable in this browser'));
+    } else if (value) showToast('Copy is unavailable in this browser');
+  }
 });
 document.addEventListener('input', (event) => {
   if (event.target instanceof HTMLInputElement && event.target.matches('[data-search]')) updateSearch(event.target);
@@ -69,7 +157,8 @@ document.addEventListener('keydown', (event) => {
   }
   if (event.key === 'Escape') document.querySelector('[data-dialog]')?.classList.remove('open');
 });
-document.addEventListener('astro:page-load', setupReveal);
+document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('page-hidden', document.hidden));
+document.addEventListener('astro:page-load', () => { setupReveal(); updateProgress(); document.querySelectorAll('#main-nav a').forEach((link) => { link.removeAttribute('aria-current'); if (link.pathname === window.location.pathname) link.setAttribute('aria-current', 'page'); }); });
 window.addEventListener('pageshow', (event) => { if (event.persisted) setupReveal(); });
 setupReveal();
 </script></body></html>
