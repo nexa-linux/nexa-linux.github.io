@@ -1,7 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import {getCollection,render} from 'astro:content';
+import {site} from '../../data/site';
 export async function getStaticPaths(){const collections=['news','announcements','releases'] as const;const paths=[];for(const section of collections){const entries=await getCollection(section,({data})=>data.status==='published');for(const entry of entries)paths.push({params:{section,id:entry.id},props:{section,entry}})}return paths;}
 const {section,entry}=Astro.props;const {Content}=await render(entry);const label=section[0].toUpperCase()+section.slice(1);
+const headings=Array.from((entry.body??'').matchAll(/^##\s+(.+)$/gm),match=>match[1].trim());
+const slugify=(value:string)=>value.toLowerCase().replace(/&/g,'').replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s/g,'-');
+const related=(await getCollection(section,({data})=>data.status==='published')).filter(post=>post.id!==entry.id).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf()).slice(0,3);
+const words=(entry.body??'').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes=Math.max(1,Math.ceil(words/220));
+const cover=entry.data.cover??'/images/nexa-linux-logo-a6eacd02.png';
 ---
-<Base title={entry.data.title} description={entry.data.description}><article><header class="page-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href={`/${section}/`}>{label}</a> / {entry.data.category}</div><div class="kicker">{entry.data.category} · {entry.data.date.toLocaleDateString('en',{dateStyle:'long'})}</div><h1 class="page-title">{entry.data.title}</h1><p>{entry.data.description}</p></div></header><div class="wrap content"><div class="content-section"><p>By {entry.data.author}</p><Content /></div><p style="margin-top:28px"><a href={`/${section}/`} class="button">← All {label.toLowerCase()}</a></p></div></article></Base>
+<Base title={entry.data.title} description={entry.data.description} ogImage={`${site.domain}${cover}`} ogImageAlt={`Cover artwork for ${entry.data.title}`} ogType={section==='news'?'article':'website'}>
+<article class="editorial-article">
+  <header class="article-header"><div class="wrap article-head-inner">
+    <div class="crumb"><a href="/">Home</a> / <a href={`/${section}/`}>{label}</a> / {entry.data.category}</div>
+    <div class="article-kicker"><span>{entry.data.category}</span><span class="kicker-dot" aria-hidden="true"></span><time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en',{dateStyle:'long',timeZone:'UTC'})}</time></div>
+    <h1>{entry.data.title}</h1>
+    <p class="article-dek">{entry.data.subtitle??entry.data.description}</p>
+    <div class="article-byline"><span class="byline-mark"><img src="/images/nexa-mark-4323731b.png" alt="" width="36" height="36"/></span><span><b>{entry.data.author}</b><small>Official project publication</small></span><span class="byline-divider"></span><span class="reading-time">{readingMinutes} min read</span></div>
+    <figure class="article-cover"><img src={cover} alt={`Cover artwork for ${entry.data.title}`} width="1600" height="900" fetchpriority="high"/><figcaption>{entry.data.title} <span>·</span> {site.tagline}</figcaption></figure>
+  </div></header>
+  <div class="wrap article-layout">
+    {headings.length>0&&<aside class="article-aside"><nav class="article-toc" aria-label="Contents"><span class="toc-label">IN THIS ARTICLE</span><ol>{headings.map(heading=><li><a href={`#${slugify(heading)}`}>{heading}</a></li>)}</ol></nav></aside>}
+    <div class="article-body"><div class="article-prose"><Content /></div>
+      <aside class="article-cta"><span class="kicker">Follow the work</span><h2>Open development, built together.</h2><p>Explore Nexa Linux’s public work and contribution paths on GitHub.</p><a class="button primary" href={site.github} target="_blank" rel="noreferrer">Nexa Linux on GitHub ↗</a></aside>
+      <nav class="article-pagination" aria-label="Publication navigation"><a class="button" href={`/${section}/`}>← Back to {label}</a></nav>
+    </div>
+  </div>
+  <section class="related-section"><div class="wrap"><div class="section-head"><div><span class="kicker">Continue reading</span><h2>Related publications</h2></div><a class="button" href={`/${section}/`}>All {label} ↗</a></div>{related.length>0?<div class="grid">{related.map(post=><a class="tile" href={`/${section}/${post.id}/`}>{post.data.cover&&<img class="tile-cover" src={post.data.cover} alt="" width="640" height="360" loading="lazy"/>}<span class="tile-index">{post.data.category} · {post.data.date.toLocaleDateString('en',{dateStyle:'long',timeZone:'UTC'})}</span><h3>{post.data.title} ↗</h3><p>{post.data.description}</p></a>)}</div>:<p class="related-empty">This is the first publication in this section. New posts will appear here as they are published.</p>}</div></section>
+</article>
+</Base>

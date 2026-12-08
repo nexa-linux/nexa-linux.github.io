@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Introducing Nexa Linux</title>
+  <desc id="desc">An abstract purple orbital composition introducing the Nexa Linux open ecosystem.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080710"/><stop offset=".58" stop-color="#100d1c"/><stop offset="1" stop-color="#080710"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#8b5cf6" stop-opacity=".28"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="stroke" x1=".1" y1=".8" x2=".9" y2=".1"><stop stop-color="#5b21b6" stop-opacity="0"/><stop offset=".52" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d9b8ff"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#a78bfa" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <ellipse cx="1130" cy="390" rx="510" ry="500" fill="url(#glow)"/>
+  <circle cx="1130" cy="390" r="320" fill="none" stroke="url(#stroke)" stroke-width="2" opacity=".7"/>
+  <circle cx="1130" cy="390" r="250" fill="none" stroke="#a78bfa" stroke-opacity=".16"/>
+  <circle cx="1438" cy="324" r="5" fill="#d7c1ff"/><circle cx="850" cy="640" r="3" fill="#a78bfa"/><circle cx="1248" cy="142" r="3" fill="#a78bfa"/>
+  <path d="M130 730H610" stroke="#8b5cf6" stroke-opacity=".45"/><path d="M130 730H230" stroke="#bd89ff" stroke-width="2"/>
+  <text x="130" y="210" fill="#a78bfa" font-family="system-ui,sans-serif" font-size="19" font-weight="700" letter-spacing="5">NEXA LINUX · PROJECT NEWS</text>
+  <text x="130" y="350" fill="#f5f3ff" font-family="system-ui,sans-serif" font-size="69" font-weight="650" letter-spacing="-2">Building an open</text>
+  <text x="130" y="435" fill="#c8a7ff" font-family="system-ui,sans-serif" font-size="69" font-weight="650" letter-spacing="-2">Linux ecosystem.</text>
+  <text x="130" y="505" fill="#aaa2bb" font-family="system-ui,sans-serif" font-size="23">Cross-distribution foundations · Open development</text>
+  <text x="130" y="795" fill="#e9e3f3" font-family="system-ui,sans-serif" font-size="17" font-weight="600" letter-spacing="8">BUILD  •  MANAGE  •  EVOLVE</text>
+</svg>
