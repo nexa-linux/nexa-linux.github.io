@@ -4,7 +4,9 @@ import { z } from 'astro/zod';
 
 const schema = z.object({
   title: z.string(),
+  subtitle: z.string().optional(),
   description: z.string(),
+  cover: z.string().optional(),
   date: z.coerce.date(),
   category: z.enum(['Development', 'Project News', 'Technology', 'Releases', 'Community', 'Security', 'Announcements']),
   author: z.string().default('Nexa Linux Team'),
