@@ -11,7 +11,7 @@ const url = canonical ?? `${site.domain}${Astro.url.pathname}`;
 // once at document level and initialize page-specific effects after each swap.
 const menuFor = (button) => button?.closest('.nav')?.querySelector('#main-nav');
 function setupReveal() {
-  const selector = '.hero .kicker, .hero h1, .hero-copy > p, .hero-actions, .hero-meta, .section-head, .tile, .status, .news-empty, .cta, .page-hero .wrap, .content-section, .arch div, .flow-node, .content-section li, .roadmap-list, .article-prose h2, .article-prose p, .article-prose ul, .brand-art';
+  const selector = '.hero-meta, .section-head, .tile, .status, .news-empty, .cta, .page-hero .wrap, .content-section, .arch div, .flow-node, .content-section li, .roadmap-list, .article-prose h2, .article-prose p, .article-prose ul, .brand-art';
   revealObserver?.disconnect();
   const targets = document.querySelectorAll(selector);
   if (!('IntersectionObserver' in window)) {
