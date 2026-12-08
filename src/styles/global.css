@@ -293,3 +293,13 @@ body{color:#f6f4fb;background:#080710}
 @keyframes hero-copy-in{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hero-title-in{from{opacity:.72;filter:blur(1.5px);transform:translateY(7px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.motion-ready .hero-copy .kicker,.motion-ready .hero-copy .hero-line,.motion-ready .hero-copy>p,.motion-ready .hero-copy .hero-actions .button{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+/* Homepage hero intentionally uses the wordmark-free layout; the logo stays in shared navigation. */
+.hero-layout{grid-template-columns:minmax(0,1fr)}
+.hero-copy{max-width:920px;margin-inline:auto;text-align:center}
+.hero-copy .kicker{text-align:center}
+.hero-copy h1{margin-inline:auto}
+.hero-copy>p{margin-inline:auto}
+.hero-copy .hero-actions{justify-content:center}
+.hero-meta{justify-content:center}
+@media(max-width:920px){.hero-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.hero-copy{text-align:center}.hero-copy .hero-actions{width:min(100%,460px);margin-inline:auto}.hero-meta{justify-content:center;text-align:center}}
