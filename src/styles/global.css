@@ -88,7 +88,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:920px){
   .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .navlinks{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
-  .nav-actions>.button:not(.search-trigger){display:none}
+  .nav-actions>.button:not(.search-trigger):not(.language-toggle){display:none}.nav-actions>.language-toggle{display:inline-flex;min-height:44px;padding:7px 10px;font-size:12px}
   .nav-actions>.search-trigger{display:inline-flex}
   .search-trigger{min-height:44px;padding:8px 12px}
   .menu-toggle{width:44px;height:44px;display:grid;place-items:center;font-size:18px}
