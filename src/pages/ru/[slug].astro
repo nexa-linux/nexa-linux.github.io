@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import {ruLinks,ruPages} from '../../data/ru';
+import {getCollection} from 'astro:content';
+export function getStaticPaths(){return ruLinks.map(([,slug])=>({params:{slug}}));}
+const {slug}=Astro.params; const page=ruPages[slug];
+const editorial = slug==='news' ? await getCollection('news',({data})=>data.status==='published') : slug==='announcements' ? await getCollection('announcements',({data})=>data.status==='published') : slug==='releases' ? await getCollection('releases',({data})=>data.status==='published') : [];
+const categories=[...new Set(editorial.map((entry)=>entry.data.category))];
+const catRu:Record<string,string>={Development:'Разработка','Project News':'Новости проекта',Technology:'Технологии',Releases:'Релизы',Community:'Сообщество',Security:'Безопасность',Announcements:'Объявления'};
+const titleRu:Record<string,{title:string;description:string}>={
+ 'introducing-nexa-linux':{title:'Знакомьтесь: Nexa Linux — открытая экосистема Linux',description:'Открытый проект Nexa Linux исследует управление программами в разных дистрибутивах и развитие программной экосистемы.'},
+ 'package-system-foundation':{title:'Формируется основа пакетной системы',description:'Первые инженерные этапы Nexa: манифесты, контракты бэкендов, резолвер, профили и транзакции.'},
+ 'verified-repositories-and-sync':{title:'Проверяемые репозитории и синхронизация',description:'Работа над форматами метаданных, проверкой целостности и явными решениями о доверии.'},
+ 'cli-resolver-and-transactions':{title:'CLI на основе планов, профилей и записанных результатов',description:'Разработка CLI Nexa объединяет разрешение зависимостей, транзакции и историю операций.'},
+ 'cross-distribution-backend-routing':{title:'Nexa расширяет поддержку разных дистрибутивов Linux',description:'Определение платформы и адаптеры родных пакетных менеджеров.'},
+ 'live-backend-validation':{title:'Проверка операций на реальных пакетных менеджерах',description:'Изолированные контейнеры проверяют установку, проверку, обновление и удаление пакетов.'},
+ 'multi-source-adapters':{title:'Первый слой адаптеров источников Nexa',description:'Nixpkgs, AUR, GitHub Releases и каталоги Nexa с отдельными статусами возможностей и доверия.'}
+};
+---
+<Base locale="ru" title={page.title} description={page.intro}>
+<section class="page-hero"><div class="wrap"><div class="crumb"><a href="/ru/">Главная</a> / {page.eyebrow}</div><div class="kicker">{page.eyebrow}</div><h1 class="page-title">{page.title}</h1><p>{page.intro}</p></div></section>
+<div class="wrap content">
+{slug==='news'&&<p><a class="button" href="/rss.xml">Подписаться на RSS ↗</a></p>}
+{editorial.length>0&&<><div class="editorial-controls" role="group" aria-label="Фильтр новостей по категориям"><button type="button" class="filter-chip active" data-editorial-filter="all" aria-pressed="true">Все</button>{categories.map(category=><button type="button" class="filter-chip" data-editorial-filter={category} aria-pressed="false">{catRu[category]??category}</button>)}</div><div class="grid" data-editorial-grid style="margin-bottom:32px">{editorial.map(entry=>{const translated=titleRu[entry.id];return <a class="tile editorial-card" data-category={entry.data.category} href={`/ru/${slug}/${entry.id}/`}><span class="tile-index">{catRu[entry.data.category]??entry.data.category} · {entry.data.date.toLocaleDateString('ru',{dateStyle:'long',timeZone:'UTC'})}</span><h3>{translated?.title??entry.data.title} ↗</h3><p>{translated?.description??entry.data.description}</p></a>})}</div></>}
+{slug==='distribution'&&<div class="arch" aria-label="Концептуальная архитектура Nexa Linux; все компоненты запланированы"><div>Nexa Linux · концепция</div>{['Базовая система','Управление системой','Nexa Package System','Экосистема репозиториев','Рабочая среда','Приложения'].map((x,i)=><div style={`margin-left:${Math.min((i+1)*18,90)}px`}>└── {x}</div>)}</div>}
+{slug==='package-manager'&&<section class="terminal-demo"><div class="terminal-head"><div><span class="kicker">Интерактивная концепция</span><h2>Попробуйте интерфейс.</h2></div><span class="demo-pill">ДЕМО · БЕЗ СИСТЕМНЫХ КОМАНД</span></div><p>Примеры команд не подключены к сервису Nexa. Результаты ниже вымышлены и служат только для демонстрации.</p><div class="terminal-window"><div class="terminal-bar"><span></span><span></span><span></span><b>nexa · демо-сессия</b></div><div class="terminal-output"><div><span class="prompt">$</span> <code>nexa search firefox --all-sources</code></div><pre>Иллюстративный вывод — только демо
+Поиск пакетов не выполняется.
+Это концепция интерфейса.</pre></div></div></section>}
+{slug==='faq'?<section class="faq-list" aria-label="Часто задаваемые вопросы">{page.sections.map(section=><details class="faq-item"><summary><span>{section.title}</span><i aria-hidden="true">+</i></summary><p>{section.body}</p></details>)}</section>:page.sections.map(section=><section class="content-section"><h2>{section.title}</h2><p>{section.body}</p>{section.items&&<ul class={slug==='roadmap'?'roadmap-list':undefined}>{section.items.map(item=><li>{item}</li>)}</ul>}</section>)}
+{['about','ecosystem','organization'].includes(slug)&&<p style="margin-top:28px"><a class="button" href="https://github.com/nexa-linux" target="_blank" rel="noreferrer">Открыть GitHub ↗</a></p>}
+</div></Base>
