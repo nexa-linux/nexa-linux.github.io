@@ -9,6 +9,8 @@
 @keyframes nexa-glint{0%,100%{opacity:.72}50%{opacity:1}}
 .motion-ready main .hero-meta,.motion-ready main .section-head,.motion-ready main .tile,.motion-ready main .status,.motion-ready main .news-empty,.motion-ready main .cta,.motion-ready main .page-hero .wrap,.motion-ready main .content-section,.motion-ready main .arch div,.motion-ready main .flow-node,.motion-ready main .brand-art{opacity:0;transform:translate3d(0,18px,0);transition:opacity var(--motion-reveal) var(--ease-standard),transform var(--motion-reveal) var(--ease-enter)}
 .motion-ready main .is-visible{opacity:1;transform:translate3d(0,0,0)}
+/* Keep page titles readable even if a reveal observer fails or navigation is interrupted. */
+.motion-ready main .page-hero .wrap{opacity:1;transform:none;transition:none}
 .motion-ready main .tile:nth-child(3n+2),.motion-ready main .status:nth-child(3n+2){transition-delay:70ms}
 .motion-ready main .tile:nth-child(3n),.motion-ready main .status:nth-child(3n){transition-delay:130ms}
 .hero-mark{animation:nexa-float 7s ease-in-out infinite,nexa-glint 5.5s ease-in-out infinite alternate}
