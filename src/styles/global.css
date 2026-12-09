@@ -11,6 +11,10 @@
 .motion-ready main .is-visible{opacity:1;transform:translate3d(0,0,0)}
 /* Keep page titles readable even if a reveal observer fails or navigation is interrupted. */
 .motion-ready main .page-hero .wrap{opacity:1;transform:none;transition:none}
+/* Gentle entrance for page introductions; unlike scroll reveals this never hides content. */
+@keyframes intro-settle{from{opacity:.88;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.motion-ready main .page-hero .wrap,.motion-ready main .article-head-inner{animation:intro-settle 420ms var(--ease-enter) both}
+@media(prefers-reduced-motion:reduce){.motion-ready main .page-hero .wrap,.motion-ready main .article-head-inner{animation:none!important}}
 .motion-ready main .tile:nth-child(3n+2),.motion-ready main .status:nth-child(3n+2){transition-delay:70ms}
 .motion-ready main .tile:nth-child(3n),.motion-ready main .status:nth-child(3n){transition-delay:130ms}
 .hero-mark{animation:nexa-float 7s ease-in-out infinite,nexa-glint 5.5s ease-in-out infinite alternate}
