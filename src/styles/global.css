@@ -7,7 +7,7 @@
 /* Deliberate, small-motion page entrances. JS only opts into this after setup. */
 @keyframes nexa-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
 @keyframes nexa-glint{0%,100%{opacity:.72}50%{opacity:1}}
-.motion-ready main .hero-meta,.motion-ready main .section-head,.motion-ready main .tile,.motion-ready main .status,.motion-ready main .news-empty,.motion-ready main .cta,.motion-ready main .page-hero .wrap,.motion-ready main .content-section,.motion-ready main .arch div,.motion-ready main .flow-node,.motion-ready main .brand-art{opacity:0;transform:translate3d(0,18px,0);transition:opacity var(--motion-reveal) var(--ease-standard),transform var(--motion-reveal) var(--ease-enter)}
+.motion-ready main .hero-meta,.motion-ready main .section-head,.motion-ready main .tile,.motion-ready main .status,.motion-ready main .news-empty,.motion-ready main .cta,.motion-ready main .page-hero .wrap,.motion-ready main .content-section,.motion-ready main .flow-node,.motion-ready main .brand-art{opacity:0;transform:translate3d(0,18px,0);transition:opacity var(--motion-reveal) var(--ease-standard),transform var(--motion-reveal) var(--ease-enter)}
 .motion-ready main .is-visible{opacity:1;transform:translate3d(0,0,0)}
 /* Keep page titles readable even if a reveal observer fails or navigation is interrupted. */
 .motion-ready main .page-hero .wrap{opacity:1;transform:none;transition:none}
@@ -19,7 +19,7 @@
 .motion-ready main .tile:nth-child(3n),.motion-ready main .status:nth-child(3n){transition-delay:130ms}
 .hero-mark{animation:nexa-float 7s ease-in-out infinite,nexa-glint 5.5s ease-in-out infinite alternate}
 .search-dialog{opacity:0;transition:opacity .2s ease,visibility .2s;visibility:hidden}.search-dialog.open{opacity:1;visibility:visible}.search-box{transform:translateY(12px) scale(.985);transition:transform .22s cubic-bezier(.2,.7,.25,1)}.search-dialog.open .search-box{transform:translateY(0) scale(1)}
-@media(prefers-reduced-motion:reduce){.hero-mark{animation:none!important}.motion-ready main .hero-meta,.motion-ready main .section-head,.motion-ready main .tile,.motion-ready main .status,.motion-ready main .news-empty,.motion-ready main .cta,.motion-ready main .page-hero .wrap,.motion-ready main .content-section,.motion-ready main .arch div,.motion-ready main .flow-node,.motion-ready main .brand-art{opacity:1!important;transform:none!important;transition:none!important}.search-dialog,.search-box{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-mark{animation:none!important}.motion-ready main .hero-meta,.motion-ready main .section-head,.motion-ready main .tile,.motion-ready main .status,.motion-ready main .news-empty,.motion-ready main .cta,.motion-ready main .page-hero .wrap,.motion-ready main .content-section,.motion-ready main .flow-node,.motion-ready main .brand-art{opacity:1!important;transform:none!important;transition:none!important}.search-dialog,.search-box{transition:none!important}}
 
 /* Native View Transitions are used for internal navigation via Astro ClientRouter. */
 @keyframes nexa-route-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
@@ -355,3 +355,6 @@ body{color:#f6f4fb;background:#080710}
 @media(min-width:1500px){.hero{padding-top:76px}}
 @media(max-width:920px){.hero{padding-top:42px}.page-hero{padding-top:32px}.article-header{padding-top:30px}.content{padding-top:24px}}
 @media(max-width:620px){.hero{padding-top:30px}.page-hero{padding-top:24px}.article-header{padding-top:20px}.content{padding-top:20px}.crumb{margin-bottom:12px}}
+
+.motion-ready main .arch div{animation:intro-settle 420ms var(--ease-enter) both}
+@media(prefers-reduced-motion:reduce){.motion-ready main .arch div{animation:none!important}}
