@@ -344,3 +344,8 @@ body{color:#f6f4fb;background:#080710}
   .section{padding-top:92px;padding-bottom:92px}
 }
 @media(prefers-reduced-motion:reduce){.ecosystem-flow>.flow-link::after{animation:none!important;display:none}}
+/* Tighten the opening rhythm: page titles now sit closer to the shared header. */
+@media(min-width:921px){.hero{padding-top:68px}.page-hero{padding-top:54px}.article-header{padding-top:44px}.content{padding-top:34px}}
+@media(min-width:1500px){.hero{padding-top:76px}}
+@media(max-width:920px){.hero{padding-top:42px}.page-hero{padding-top:32px}.article-header{padding-top:30px}.content{padding-top:24px}}
+@media(max-width:620px){.hero{padding-top:30px}.page-hero{padding-top:24px}.article-header{padding-top:20px}.content{padding-top:20px}.crumb{margin-bottom:12px}}
